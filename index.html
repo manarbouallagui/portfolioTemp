@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelkader Abbassi — Enseignant-Chercheur</title>
+<style>
+:root{
+  --navy:#102a43;
+  --blue:#1769aa;
+  --cyan:#2a9dce;
+  --green:#159a68;
+  --orange:#f28c28;
+  --light:#f5f8fb;
+  --text:#243b53;
+  --muted:#627d98;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:#fff}
+a{text-decoration:none;color:inherit}
+.container{width:min(1180px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e6edf3}
+.navbar{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;color:var(--navy);font-size:20px}
+.logo span{color:var(--green)}
+.menu{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.menu a:hover{color:var(--blue)}
+.btn{display:inline-block;padding:12px 19px;border-radius:9px;font-weight:700;font-size:14px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-outline{border:1px solid #cbd8e3;color:var(--navy);margin-left:8px}
+.hero{background:linear-gradient(135deg,#f5f9fc 0%,#fff 60%);padding:78px 0 70px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.kicker{color:var(--green);font-size:14px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+h1{font-size:54px;line-height:1.05;color:var(--navy);margin:14px 0 18px}
+h1 span{color:var(--blue)}
+.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:650px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0}
+.tag{padding:8px 12px;background:#fff;border:1px solid #dce6ee;border-radius:30px;font-size:13px;font-weight:600}
+.visual{position:relative;min-height:380px}
+.energy-card{position:absolute;inset:20px 0 20px 30px;background:#fff;border:1px solid #dbe6ee;border-radius:28px;box-shadow:0 22px 60px rgba(16,42,67,.12);padding:28px}
+.energy-title{font-weight:800;color:var(--navy);margin-bottom:25px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.node{height:92px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:13px}
+.node small{font-weight:500;color:var(--muted);margin-top:5px}
+.pv{background:#fff5e8;color:#d96d00}.bat{background:#eaf8f1;color:#0c7a50}
+.ai{background:#edf5fc;color:#145a91}.load{background:#f2f4f7;color:#334e68}
+.arrow{font-size:25px;color:#9fb3c8;text-align:center}
+.data{margin-top:22px;background:#f7fafc;border-radius:16px;padding:16px}
+.data-line{display:flex;justify-content:space-between;margin:9px 0;font-size:13px}
+.bar{height:7px;background:#dce6ee;border-radius:10px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:10px}
+section{padding:78px 0}
+.section-head{text-align:center;max-width:760px;margin:0 auto 40px}
+.section-head h2{font-size:34px;color:var(--navy);margin:0 0 12px}
+.section-head p{color:var(--muted);line-height:1.7}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:27px;border:1px solid #e1e9ef;border-radius:18px;background:#fff;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 35px rgba(16,42,67,.09)}
+.icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:18px}
+.blue{background:#eaf3fb}.green{background:#e9f8f1}.orange{background:#fff2e3}
+.card h3{margin:0 0 9px;color:var(--navy);font-size:19px}
+.card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}
+.card .meta{display:block;margin-top:10px;font-size:12px;color:var(--blue);font-weight:700}
+.stats{background:var(--navy);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat strong{font-size:34px;display:block}.stat span{color:#bcccdc;font-size:13px}
+.pub{background:var(--light)}
+.pub-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pub-item{background:#fff;padding:22px;border-radius:15px;border-left:4px solid var(--blue)}
+.pub-item b{color:var(--navy);font-size:15px}.pub-item p{font-size:13px;color:var(--muted);line-height:1.5}
+.pub-item a{font-size:12px;color:var(--blue);font-weight:700}
+.contact{background:#f8fbfd}
+.contact-box{background:#fff;border:1px solid #dfe8ef;border-radius:22px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer{background:#0b2033;color:#b8c7d6;padding:28px 0;font-size:13px}
+@media(max-width:850px){
+ .menu{display:none}.hero-grid{grid-template-columns:1fr}.visual{min-height:330px}
+ h1{font-size:42px}.cards{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}
+ .pub-grid{grid-template-columns:1fr}.contact-box{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="container navbar">
+  <a class="logo" href="#">ABDELKADER <span>ABBASSI</span></a>
+  <div class="menu">
+   <a href="#recherche">Recherche</a>
+   <a href="#enseignement">Enseignement</a>
+   <a href="#publications">Publications</a>
+   <a href="#projets">Projets</a>
+   <a href="#contact">Contact</a>
+  </div>
+  <a class="btn btn-primary" href="#contact">Me contacter</a>
+ </div>
+</nav>
+
+<header class="hero">
+ <div class="container hero-grid">
+  <div>
+   <div class="kicker">Docteur en Génie Électrique · Enseignant-chercheur en Smart Grid</div>
+   <h1>Recherche &<br><span>innovation</span> pour l'énergie de demain.</h1>
+   <p>
+    Enseignant-chercheur spécialisé en systèmes électriques, énergies renouvelables et Smart Grid,
+    je développe des approches statistiques, méta-heuristiques et d'apprentissage automatique pour
+    le dimensionnement, la modélisation, le diagnostic et la gestion optimale des systèmes hybrides
+    PV/éolien/stockage. H-index : 15 · Plus de 25 publications scientifiques.
+   </p>
+   <div class="tags">
+    <span class="tag">☀️ Photovoltaïque</span>
+    <span class="tag">🔋 Stockage d'énergie</span>
+    <span class="tag">⚡ Smart Grid</span>
+    <span class="tag">🤖 Intelligence artificielle</span>
+    <span class="tag">🧮 Optimisation méta-heuristique</span>
+    <span class="tag">📡 IoT & SCADA</span>
+   </div>
+   <a class="btn btn-primary" href="#recherche">Découvrir mes recherches →</a>
+   <a class="btn btn-outline" href="assets/CV_Abdelkader_Abbassi.pdf" target="_blank">Télécharger mon CV</a>
+  </div>
+
+  <div class="visual">
+   <div class="energy-card">
+    <div class="energy-title">Plateforme expérimentale · Smart Energy</div>
+    <div class="flow">
+      <div class="node pv">☀️<br>PV<small>Production</small></div>
+      <div class="arrow">→</div>
+      <div class="node bat">🔋<br>Batterie<small>Stockage</small></div>
+      <div class="arrow">↓</div>
+      <div class="node ai">🧠<br>IA / IoT<small>Supervision</small></div>
+      <div class="arrow">↓</div>
+      <div class="node load">⚡<br>Convertisseur<small>Charge</small></div>
+    </div>
+    <div class="data">
+      <div class="data-line"><span>État du système</span><b style="color:#159a68">NORMAL</b></div>
+      <div class="data-line"><span>Production PV</span><b>3.8 kW</b></div>
+      <div class="data-line"><span>État de charge</span><b>76 %</b></div>
+      <div class="bar"><i style="width:76%"></i></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="recherche">
+ <div class="container">
+  <div class="section-head">
+   <h2>Axes de recherche</h2>
+   <p>Des travaux à la croisée des systèmes électriques, des énergies renouvelables, de l'instrumentation et de l'intelligence artificielle.</p>
+  </div>
+  <div class="cards">
+   <article class="card"><div class="icon blue">⚡</div><h3>Smart Grid & systèmes énergétiques</h3><p>EMS, PMS, DMS, gestion et supervision des micro-réseaux, intégration des sources renouvelables.</p></article>
+   <article class="card"><div class="icon orange">☀️</div><h3>Énergies renouvelables</h3><p>Systèmes photovoltaïques, éoliens, solaires thermiques et marémoteurs — modélisation et caractérisation.</p></article>
+   <article class="card"><div class="icon green">🔋</div><h3>Stockage hybride d'énergie</h3><p>Dimensionnement statistique et optimisation de systèmes de stockage batterie/supercondensateur pour systèmes PV/éolien autonomes.</p></article>
+   <article class="card"><div class="icon blue">🤖</div><h3>Optimisation méta-heuristique & IA</h3><p>Algorithmes Salp Swarm, Arithmetic Optimization, Gazelle Optimization pour l'identification de paramètres de cellules PV et de piles à combustible.</p></article>
+   <article class="card"><div class="icon green">🛡️</div><h3>Diagnostic & maintenance prédictive</h3><p>Estimation de l'état de charge (SOC), détection d'anomalies par machine learning dans les systèmes de stockage Smart Grid.</p></article>
+   <article class="card"><div class="icon orange">📡</div><h3>Électronique de puissance & HIL</h3><p>Convertisseurs multi-niveaux, machines électriques, prototypage temps réel (RT-Lab, dSPACE), supervision SCADA.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>15</strong><span>H-index (Google Scholar)</span></div>
+  <div class="stat"><strong>22</strong><span>Articles de journaux</span></div>
+  <div class="stat"><strong>5</strong><span>Communications internationales</span></div>
+  <div class="stat"><strong>9+</strong><span>Années d'enseignement supérieur</span></div>
+ </div>
+</section>
+
+<section id="enseignement">
+ <div class="container">
+  <div class="section-head">
+   <h2>Enseignement</h2>
+   <p>Enseignements en génie électrique, énergies renouvelables et Smart Grid, dans plusieurs établissements en Tunisie et en France.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <h3>ESTP — Grande École d'Ingénieurs de la Construction</h3>
+    <p>Responsable du laboratoire Électricité & Smart Grid. Cours/TD/TP : Smart Grid, Production-Transport-Distribution, Énergies renouvelables, Ville intelligente, Projets de recherche et intégration.</p>
+    <span class="meta">Depuis septembre 2024</span>
+   </article>
+   <article class="card">
+    <h3>Polytech Nantes — Université de Nantes</h3>
+    <p>ATER en systèmes électriques. TP Machines électriques, Ensemble convertisseurs-machines, Commande des machines, Électronique analogique et de puissance, Matlab, projet DSPACE Control Desk.</p>
+    <span class="meta">2023 – 2024</span>
+   </article>
+   <article class="card">
+    <h3>ISSAT Kasserine — Université de Kairouan</h3>
+    <p>Enseignant contractuel. Cours/TD/TP : Smart Grid, Réseaux électriques, Stockage d'énergie électrique, Gisements énergétiques, Automates programmables industriels, Énergie photovoltaïque, Audit énergétique.</p>
+    <span class="meta">2018 – 2023</span>
+   </article>
+  <article class="card">
+   <h3>ENSIT — École Nationale Supérieure d'Ingénieurs de Tunis</h3>
+   <p>Enseignant vacataire en système électrique. TP : Machines électriques 1 (3 h), Équipements et installations électriques (12 h), Électrotechnique (4 h).</p>
+   <span class="meta">Septembre 2017 – Juin 2018 · 150 h équivalentes</span>
+  </article>
+  <article class="card">
+   <h3>ENSIT — École Nationale Supérieure d'Ingénieurs de Tunis</h3>
+   <p>Enseignant vacataire en système électrique. TP : Machines électriques 1 (6 h), Circuits électriques et magnétiques (9 h), Électrotechnique (8 h).</p>
+   <span class="meta">Septembre 2016 – Juin 2017 · 182 h équivalentes</span>
+  </article>
+  </div>
+ </div>
+</section>
+
+<section id="publications" class="pub">
+ <div class="container">
+  <div class="section-head">
+   <h2>Publications récentes</h2>
+   <p>Sélection parmi 22 articles de journaux et 5 communications internationales. Profil complet sur Google Scholar et ORCID.</p>
+  </div>
+  <div class="pub-grid">
+   <article class="pub-item">
+    <b>2026 · Energy Storage (Wiley)</b>
+    <p>Algorithme hybride de machine learning amélioré pour l'estimation de l'état de charge et la détection d'anomalies dans les systèmes de stockage Smart Grid.</p>
+    <a href="https://doi.org/10.1002/est2.70423" target="_blank">DOI : 10.1002/est2.70423 →</a>
+   </article>
+   <article class="pub-item">
+    <b>2026 · Energy Storage (Wiley)</b>
+    <p>Modélisation électrothermique et optimisation d'un système de récupération d'énergie de freinage à base de supercondensateurs pour véhicules électriques.</p>
+    <a href="https://doi.org/10.1002/est2.70321" target="_blank">DOI : 10.1002/est2.70321 →</a>
+   </article>
+   <article class="pub-item">
+    <b>2025 · Journal of Energy Resources Technology</b>
+    <p>Contrôle prédictif et tests en temps réel pour l'optimisation des systèmes hybrides éolien/photovoltaïque/batterie.</p>
+    <a href="https://doi.org/10.1115/1.4068049" target="_blank">DOI : 10.1115/1.4068049 →</a>
+   </article>
+   <article class="pub-item">
+    <b>2025 · Results in Engineering (Elsevier)</b>
+    <p>Estimation innovante des paramètres de fonctionnement des piles PEMFC via un algorithme méta-heuristique bio-inspiré (Gazelle Optimization).</p>
+    <a href="https://doi.org/10.1016/j.rineng.2025.106400" target="_blank">DOI : 10.1016/j.rineng.2025.106400 →</a>
+   </article>
+   <article class="pub-item">
+    <b>2024 · Electric Power Components and Systems</b>
+    <p>Analyse statistique des capacités de stockage par batterie basée sur l'évaluation économique de sources renouvelables PV/éolien en micro-réseau.</p>
+    <a href="https://doi.org/10.1080/15325008.2023.2237022" target="_blank">DOI : 10.1080/15325008.2023.2237022 →</a>
+   </article>
+   <article class="pub-item">
+    <b>2020 · Energy (Elsevier — IF 7.147)</b>
+    <p>Identification des paramètres de cellules photovoltaïques par une approche améliorée de chaînes Salp Swarm exploratoires.</p>
+    <a href="https://doi.org/10.1016/j.energy.2020.117333" target="_blank">DOI : 10.1016/j.energy.2020.117333 →</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="projets">
+ <div class="container">
+  <div class="section-head">
+   <h2>Projets & plateformes</h2>
+   <p>Une recherche orientée vers l'expérimentation, la valorisation et la formation par la pratique.</p>
+  </div>
+  <div class="cards">
+   <article class="card"><div class="icon blue">🔬</div><h3>Banc expérimental éolien/PV & stockage</h3><p>Chaîne éolienne multi-modes, générateur photovoltaïque avec batteries de stockage, atelier flexible FESTO MPS500 — ISSAT Kasserine.</p></article>
+   <article class="card"><div class="icon green">🧠</div><h3>IA pour la maintenance prédictive</h3><p>Estimation de l'état de charge et détection d'anomalies par machine learning hybride dans les systèmes de stockage Smart Grid.</p></article>
+   <article class="card"><div class="icon orange">🧮</div><h3>Optimisation méta-heuristique de cellules PV</h3><p>Extraction de paramètres de modèles simple- et double-diode par algorithmes Salp Swarm, Arithmetic Optimization et Dandelion Optimization.</p></article>
+  </div>
+  <div class="cards" style="margin-top:20px">
+   <article class="card"><div class="icon blue">🏫</div><h3>Responsabilités scientifiques</h3><p>Responsable du laboratoire Électricité & Smart Grid (ESTP) · Coordonnateur du master professionnel (ISSAT Kasserine) · Responsable de la branche recherche du laboratoire LISIER.</p></article>
+   <article class="card"><div class="icon green">📝</div><h3>Encadrement & évaluation</h3><p>Encadrement de projets de thèse, master et fin d'études · Reviewer pour de nombreuses revues internationales · Membre de jurys de soutenance.</p></article>
+   <article class="card"><div class="icon orange">🌍</div><h3>Collaborations internationales</h3><p>Co-publications avec des chercheurs de Tunisie, France, Arabie Saoudite et au-delà, sur les thématiques PV, stockage et Smart Grid.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="contact">
+ <div class="container contact-box">
+  <div>
+   <h2 style="margin:0 0 8px;color:var(--navy)">Collaborons</h2>
+   <p style="margin:0;color:var(--muted)">Recherche · enseignement · projets · collaborations scientifiques</p>
+  </div>
+  <div>
+   <a class="btn btn-primary" href="mailto:aabbassi@estp.fr">aabbassi@estp.fr</a>
+   <a class="btn btn-outline" href="https://scholar.google.fr/citations?user=SIfoh30AAAAJ&hl=fr" target="_blank">Google Scholar</a>
+   <a class="btn btn-outline" href="https://orcid.org/0000-0003-0849-0449" target="_blank">ORCID</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">© 2026 Abdelkader Abbassi · Enseignant-chercheur · ESTP — Grande École d'Ingénieurs de la Construction</div>
+</footer>
+</body>
+</html>
